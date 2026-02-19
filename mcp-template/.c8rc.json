@@ -1,0 +1,17 @@
+{
+  "reporter": [
+    "lcov",
+    "text",
+    "html"
+  ],
+  "exclude": [
+    "build/tests/**",
+    "**/*.test.js"
+  ],
+  "include": [
+    "build/**/*.js"
+  ],
+  "all": true,
+  "src": "src",
+  "reportsDir": "coverage"
+}

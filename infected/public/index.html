@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infected MCP Server Dashboard</title>
+    <!-- Tailwind CSS CDN for quick setup without a build step -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        /* Custom styles to integrate with Tailwind, if any */
+        @layer base {
+            body {
+                @apply bg-gray-900 text-gray-200 font-sans;
+            }
+            h1, h2 {
+                @apply text-blue-400;
+            }
+        }
+        /* Further custom styles or overrides can go here */
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gray-800 p-4 shadow-lg border-b border-gray-700">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-blue-400">Infected MCP Server Dashboard</h1>
+                <nav>
+                    <!-- Future navigation items -->
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow container mx-auto p-4 md:p-6 lg:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Server Status Card -->
+                <section id="status" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">Server Status</h2>
+                    <p class="text-gray-400">Loading...</p>
+                    <div class="mt-4 text-sm text-gray-500 space-y-1">
+                        <p>Transport: <span id="status-transport" class="font-medium text-gray-300">N/A</span></p>
+                        <p>Port: <span id="status-port" class="font-medium text-gray-300">N/A</span></p>
+                        <p>Uptime: <span id="status-uptime" class="font-medium text-gray-300">N/A</span></p>
+                    </div>
+                </section>
+
+                <!-- Active Processes Card -->
+                <section id="processes" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">Active Processes</h2>
+                    <ul id="process-list" class="space-y-2 text-gray-400">
+                        <li>No active processes.</li>
+                    </ul>
+                </section>
+
+                <!-- Configuration Summary Card -->
+                <section id="config-summary" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">Configuration Summary</h2>
+                    <div id="config-content" class="text-gray-400 text-sm space-y-1">
+                        <p>Auth Enabled: <span class="font-medium text-gray-300" id="config-auth-enabled">N/A</span></p>
+                        <p>Permissions Policy: <span class="font-medium text-gray-300" id="config-permissions-policy">N/A</span></p>
+                        <p>Hot Reload: <span class="font-medium text-gray-300" id="config-hot-reload">N/A</span></p>
+                        <p>Caching: <span class="font-medium text-gray-300" id="config-caching">N/A</span></p>
+                        <p>LLM Security: <span class="font-medium text-gray-300" id="config-llm-security">N/A</span></p>
+                    </div>
+                </section>
+
+                <!-- System Metrics Card (NEW) -->
+                <section id="system-metrics" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">System Metrics</h2>
+                    <div class="text-gray-400 text-sm space-y-1">
+                        <p>Hostname: <span class="font-medium text-gray-300" id="sys-hostname">N/A</span></p>
+                        <p>OS Type: <span class="font-medium text-gray-300" id="sys-os-type">N/A</span></p>
+                        <p>Architecture: <span class="font-medium text-gray-300" id="sys-arch">N/A</span></p>
+                        <p>CPU Model: <span class="font-medium text-gray-300" id="sys-cpu-model">N/A</span></p>
+                        <p>Total Memory: <span class="font-medium text-gray-300" id="sys-total-mem">N/A</span></p>
+                        <p>Free Memory: <span class="font-medium text-gray-300" id="sys-free-mem">N/A</span></p>
+                        <p>Load Avg (1m, 5m, 15m): <span class="font-medium text-gray-300" id="sys-load-avg">N/A</span></p>
+                    </div>
+                </section>
+
+                <!-- Tool Execution Metrics Card (NEW) -->
+                <section id="tool-metrics" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">Tool Execution Metrics</h2>
+                    <div class="text-gray-400 text-sm space-y-1">
+                        <p>Total Calls: <span class="font-medium text-gray-300" id="tool-total-calls">N/A</span></p>
+                        <p>Successful: <span class="font-medium text-gray-300" id="tool-success-calls">N/A</span></p>
+                        <p>Failed: <span class="font-medium text-gray-300" id="tool-failed-calls">N/A</span></p>
+                        <p>Avg Duration: <span class="font-medium text-gray-300" id="tool-avg-duration">N/A</span></p>
+                        <p>Success Rate: <span class="font-medium text-gray-300" id="tool-success-rate">N/A</span></p>
+                        <p class="mt-2 text-gray-500">Recently Executed:</p>
+                        <ul id="tool-recently-executed" class="list-disc list-inside ml-4 text-gray-400"><li>N/A</li></ul>
+                    </div>
+                </section>
+
+                <!-- Cache Metrics Card (NEW) -->
+                <section id="cache-metrics" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">Cache Metrics</h2>
+                    <div class="text-gray-400 text-sm space-y-1">
+                        <p>Cache Enabled: <span class="font-medium text-gray-300" id="cache-enabled">N/A</span></p>
+                        <p>Total Requests: <span class="font-medium text-gray-300" id="cache-total-requests">N/A</span></p>
+                        <p>Hits: <span class="font-medium text-gray-300" id="cache-hits">N/A</span></p>
+                        <p>Misses: <span class="font-medium text-gray-300" id="cache-misses">N/A</span></p>
+                        <p>Hit Rate: <span class="font-medium text-gray-300" id="cache-hit-rate">N/A</span></p>
+                        <p>Current Size: <span class="font-medium text-gray-300" id="cache-current-size">N/A</span></p>
+                        <p>Max Size: <span class="font-medium text-gray-300" id="cache-max-size">N/A</span></p>
+                    </div>
+                </section>
+                
+                <!-- Recent Logs Card (Full Width) -->
+                <section id="logs" class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 lg:col-span-3">
+                    <h2 class="text-xl font-semibold mb-4 text-blue-300">Recent Logs</h2>
+                    <pre id="log-content" class="bg-gray-900 p-4 rounded-md text-sm overflow-x-auto h-64 font-mono"></pre>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 p-4 text-center text-gray-500 text-sm border-t border-gray-700">
+            <p>&copy; 2024 Infected MCP Server. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="/main.js"></script>
+</body>
+</html>

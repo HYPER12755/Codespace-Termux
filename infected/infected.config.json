@@ -1,0 +1,48 @@
+{
+  "transport": "http",
+  "modules": ["shell", "filesystem", "memory", "sequentialthinking", "fetch"],
+  "port": 3000,
+  "toolsDir": "./tools",
+  "hotReload": true,
+  "shell": {
+    "allowlist": []
+  },
+  "memory": {
+    "filePath": ".infected/memory.jsonl"
+  },
+  "fetch": {
+    "domainWhitelist": [],
+    "blockLocalNetwork": false
+  },
+  "plugins": [
+    {
+      "name": "./plugins/example-plugin",
+      "config": {
+        "greeting": "Hello from config!"
+      }
+    }
+  ],
+  "cache": {
+    "enabled": true,
+    "defaultTTL": 300000,
+    "maxSize": 1000
+  },
+  "auth": {
+    "enabled": false,
+    "apiKey": "",
+    "randomAuthTokenEnabled": false
+  },
+  "permissions": {
+    "defaultPolicy": "allow",
+    "toolAllowlist": [],
+    "toolBlocklist": []
+  },
+  "llmSecurity": {
+    "enabled": false,
+    "provider": "",
+    "model": "",
+    "apiKey": "",
+    "elicitationEnabled": false,
+    "skipSafeCommands": true
+  }
+}
